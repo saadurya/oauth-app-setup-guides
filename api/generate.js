@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   const app = String((req.query && req.query.app) || '').trim().slice(0, 100);
   if (!app) return res.status(400).json({ error: 'app required' });
   if (!process.env.GEMINI_API_KEY) return res.status(500).json({ error: 'GEMINI_API_KEY not configured' });
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: PROMPT(app) }] }], tools: [{ google_search: {} }] }) });
